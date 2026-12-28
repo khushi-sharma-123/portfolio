@@ -24,3 +24,7 @@
 .scene-frame{inset:3% -1% 5%}
 .orbit-label{max-width:220px;text-align:right;line-height:1.8}
 @media(max-width:700px){.scene-frame{inset:0 -5% 3%}.portal-screen-label span{font-size:6px}}
+
+/* Name-only portfolio wordmark */
+.brand-name-only{gap:0; text-decoration:none}
+.brand-name-only .brand-name{letter-spacing:.13em}
