@@ -8,6 +8,7 @@ const projects = [
   {
     number: '01',
     title: 'Music Streaming Platform',
+    repositoryUrl: 'https://github.com/khushi-sharma-123/spotify-clone-fullstack',
     category: 'MEDIA EXPERIENCE',
     status: 'Completed',
     summary: 'A full-stack music platform for discovering, uploading and playing music.',
@@ -19,6 +20,7 @@ const projects = [
   {
     number: '02',
     title: 'Job Track Management System',
+    repositoryUrl: 'https://github.com/khushi-sharma-123/jobtrack',
     category: 'PRODUCTIVITY SYSTEM',
     status: 'Built during internship',
     summary: 'A focused workspace for organizing job applications and their progress.',
@@ -30,6 +32,7 @@ const projects = [
   {
     number: '03',
     title: 'AI Agent Deployment Hub',
+    repositoryUrl: null,
     category: 'AI / DEVELOPER TOOLING',
     status: 'In progress',
     summary: 'A guided deployment experience designed to make AI agents more approachable.',
@@ -41,6 +44,7 @@ const projects = [
   {
     number: '04',
     title: 'Krikbuzz Live',
+    repositoryUrl: 'https://github.com/khushi-sharma-123/krikbuzz-live',
     category: 'REAL-TIME APPLICATION',
     status: 'Under development',
     summary: 'A cricket match experience built around live scoring and real-time updates.',
@@ -248,7 +252,7 @@ function App() {
         <div className="contact-links"><a href="mailto:khushisharna.1705@gmail.com">EMAIL <ExternalLink size={13} /></a><a href="https://github.com/khushi-sharma-123" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={13} /></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN <ExternalLink size={13} /></a></div>
       </section>
 
-      {selectedProject && <div className="project-overlay" role="presentation" onClick={() => setSelectedProject(null)}><section className="project-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" onClick={event => event.stopPropagation()}><button className="detail-close" onClick={() => setSelectedProject(null)} aria-label="Close project details"><X /></button><div className="detail-topline">{selectedProject.number} / PROJECT CASE FILE <span>{selectedProject.status.toUpperCase()}</span></div><ProjectArtwork type={selectedProject.visual} /><p className="detail-category">{selectedProject.category}</p><h2 id="detail-title">{selectedProject.title}</h2><p className="detail-summary">{selectedProject.summary}</p><h3>THE BUILD</h3><p className="detail-body">{selectedProject.details}</p><h3>FEATURES & CONTRIBUTIONS</h3><ul>{selectedProject.features.map(feature => <li key={feature}>{feature}</li>)}</ul><h3>TECHNOLOGY STACK</h3><div className="detail-stack">{selectedProject.stack.map(item => <span key={item}>{item}</span>)}</div><div className="detail-links"><span>LIVE DEMO & SOURCE REPOSITORY LINKS WILL BE ADDED HERE.</span></div></section></div>}
+      {selectedProject && <div className="project-overlay" role="presentation" onClick={() => setSelectedProject(null)}><section className="project-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" onClick={event => event.stopPropagation()}><button className="detail-close" onClick={() => setSelectedProject(null)} aria-label="Close project details"><X /></button><div className="detail-topline">{selectedProject.number} / PROJECT CASE FILE <span>{selectedProject.status.toUpperCase()}</span></div><ProjectArtwork type={selectedProject.visual} /><p className="detail-category">{selectedProject.category}</p><h2 id="detail-title">{selectedProject.title}</h2><p className="detail-summary">{selectedProject.summary}</p><h3>THE BUILD</h3><p className="detail-body">{selectedProject.details}</p><h3>FEATURES & CONTRIBUTIONS</h3><ul>{selectedProject.features.map(feature => <li key={feature}>{feature}</li>)}</ul><h3>TECHNOLOGY STACK</h3><div className="detail-stack">{selectedProject.stack.map(item => <span key={item}>{item}</span>)}</div><div className="detail-links">{selectedProject.repositoryUrl ? <a href={selectedProject.repositoryUrl} target="_blank" rel="noreferrer">VIEW GITHUB REPOSITORY <ExternalLink size={14} /></a> : <span>GITHUB REPOSITORY NOT PUBLISHED YET</span>}<span className="detail-demo-note">LIVE DEMO LINK CAN BE ADDED LATER</span></div></section></div>}
 
       <footer className="site-footer"><span>© 2026 KHUSHI SHARMA</span><span>DESIGNED AS A WORK IN PROGRESS <i>✳</i></span><a href="#home">BACK TO TOP ↑</a></footer>
     </main>
