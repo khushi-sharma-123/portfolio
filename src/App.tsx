@@ -156,10 +156,14 @@ function App() {
         <p className="section-overline">03 / SELECTED MISSIONS</p>
         <h2>Things I've<br /><span>put into orbit.</span></h2>
         <div className="project-list">
-          <article className="project-row"><span className="project-number">01</span><div><h3>Music Streaming Platform</h3><p>Full-stack music experience · React, Node.js, Express, MongoDB</p></div><span className="project-state">FULL-STACK</span></article>
-          <article className="project-row"><span className="project-number">02</span><div><h3>Job Track Management System</h3><p>Application tracking platform · Built during Helpful Insight internship</p></div><span className="project-state">FULL-STACK</span></article>
-          <article className="project-row"><span className="project-number">03</span><div><h3>AI Agent Deployment Hub</h3><p>A guided deployment experience for developers exploring AI agents</p></div><span className="project-state in-progress">IN PROGRESS</span></article>
-          <article className="project-row"><span className="project-number">04</span><div><h3>Krikbuzz Live</h3><p>Real-time cricket scoring and match experience</p></div><span className="project-state">EXPLORATION</span></article>
+          {projects.map((project) => (
+            <button className="project-row" key={project.number} onClick={() => setSelectedProject(project)} aria-label={`View details for ${project.title}`}>
+              <span className="project-number">{project.number}</span>
+              <span className="project-row-copy"><strong>{project.title}</strong><span>{project.summary}</span></span>
+              <span className={project.status === 'In progress' ? 'project-state in-progress' : 'project-state'}>{project.status.toUpperCase()}</span>
+              <span className="project-open" aria-hidden="true">↗</span>
+            </button>
+          ))}
         </div>
       </section>
 
