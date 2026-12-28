@@ -33,8 +33,6 @@
 .detail-links a{display:inline-flex;align-items:center;gap:9px;padding:13px 17px;background:#f28a45;color:#171411;text-decoration:none;font:700 9px 'DM Mono',monospace;letter-spacing:1px;transition:transform .2s ease,background .2s ease}
 .detail-links a:hover{transform:translateY(-2px);background:#ffad70}
 .detail-links>span{font:9px 'DM Mono',monospace;letter-spacing:.8px;color:#aaa69f}
-.detail-links .detail-demo-note{color:#777970}
-
 
 /* Professional portrait treatment — preserve the original photograph */
 .portrait-card{
