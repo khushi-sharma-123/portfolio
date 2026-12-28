@@ -1,6 +1,6 @@
 import { Suspense, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Float, Environment, Sparkles } from '@react-three/drei'
+import { Float, Environment, Sparkles, Html } from '@react-three/drei'
 import type { Group, Mesh } from 'three'
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Menu, X, Download, ExternalLink } from 'lucide-react'
 
@@ -58,62 +58,109 @@ const skills = [
   { group: 'AI EXPLORATION', items: ['RAG', 'Vector Databases', 'LLM APIs', 'LangGraph', 'CrewAI', 'Google Cloud'] }
 ]
 
-function Sculpture() {
-  const root = useRef<Group>(null)
-  const ring = useRef<Mesh>(null)
-  const core = useRef<Mesh>(null)
-  useFrame((state, delta) => {
-    if (!root.current) return
-    root.current.rotation.y += delta * 0.12
-    root.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.22) * 0.08 + state.pointer.y * 0.08
-    root.current.rotation.z = state.pointer.x * 0.08
-    if (ring.current) ring.current.rotation.z += delta * 0.18
-    if (core.current) core.current.rotation.y -= delta * 0.25
+function ProjectPortal({ position, color, number, title, onSelect }: { position: [number, number, number], color: string, number: string, title: string, onSelect: () => void }) {
+  const portal = useRef<Group>(null)
+  useFrame((state) => {
+    if (portal.current) {
+      portal.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.6 + Number(number)) * 0.12
+      portal.current.position.y = position[1] + Math.sin(state.clock.elapsedTime * 0.8 + Number(number)) * 0.07
+    }
   })
   return (
-    <group ref={root}>
-      <Float speed={1.1} rotationIntensity={0.16} floatIntensity={0.22}>
-        <mesh ref={core} castShadow>
-          <icosahedronGeometry args={[1.08, 1]} />
-          <meshStandardMaterial color="#e7e2d7" metalness={0.82} roughness={0.22} flatShading />
-        </mesh>
-        <mesh scale={1.17} rotation={[0.3, 0.2, 0]}>
-          <icosahedronGeometry args={[1.08, 1]} />
-          <meshBasicMaterial color="#f27b38" wireframe transparent opacity={0.34} />
-        </mesh>
-        <mesh ref={ring} rotation={[1.05, 0.25, -0.4]}>
-          <torusGeometry args={[1.72, 0.035, 16, 160]} />
-          <meshStandardMaterial color="#f28a45" metalness={0.7} roughness={0.25} emissive="#6b2d12" emissiveIntensity={0.45} />
-        </mesh>
-        <mesh rotation={[0.2, 0.7, 0.9]}>
-          <torusGeometry args={[2.05, 0.012, 8, 160]} />
-          <meshBasicMaterial color="#9cc9dc" transparent opacity={0.65} />
-        </mesh>
-        <mesh position={[1.8, 0.55, 0.15]} castShadow>
-          <octahedronGeometry args={[0.27, 0]} />
-          <meshStandardMaterial color="#f28a45" metalness={0.65} roughness={0.2} />
-        </mesh>
-        <mesh position={[-1.55, -0.85, 0.2]} castShadow>
-          <dodecahedronGeometry args={[0.22, 0]} />
-          <meshStandardMaterial color="#9cc9dc" metalness={0.7} roughness={0.24} />
-        </mesh>
-      </Float>
+    <group ref={portal} position={position} onClick={(event) => { event.stopPropagation(); onSelect() }}>
+      <mesh>
+        <boxGeometry args={[1.05, 0.72, 0.08]} />
+        <meshStandardMaterial color="#202522" metalness={0.55} roughness={0.3} emissive={color} emissiveIntensity={0.13} />
+      </mesh>
+      <mesh position={[0, 0, 0.052]}>
+        <planeGeometry args={[0.91, 0.58]} />
+        <meshBasicMaterial color="#101714" />
+      </mesh>
+      <mesh position={[0, 0, 0.065]}>
+        <torusGeometry args={[0.51, 0.018, 8, 48]} />
+        <meshBasicMaterial color={color} />
+      </mesh>
+      <mesh position={[-0.34, 0.19, 0.075]}>
+        <circleGeometry args={[0.045, 20]} />
+        <meshBasicMaterial color={color} />
+      </mesh>
+      <Html position={[0, -0.02, 0.09]} center distanceFactor={7} style={{ pointerEvents: 'none', whiteSpace: 'nowrap' }}>
+        <div className="portal-screen-label"><b>{number}</b><span>{title}</span></div>
+      </Html>
+      <mesh position={[0, 0, 0.11]} onClick={(event) => { event.stopPropagation(); onSelect() }}>
+        <planeGeometry args={[1.05, 0.72]} />
+        <meshBasicMaterial transparent opacity={0} />
+      </mesh>
     </group>
   )
 }
 
-function Scene() {
+function Workstation({ onSelect }: { onSelect: (project: typeof projects[number]) => void }) {
+  const laptop = useRef<Group>(null)
+  const screenGlow = useRef<Mesh>(null)
+  useFrame((state) => {
+    if (laptop.current) {
+      laptop.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.25) * 0.08 + state.pointer.x * 0.06
+      laptop.current.rotation.x = -0.06 + state.pointer.y * 0.035
+    }
+    if (screenGlow.current) screenGlow.current.material.opacity = 0.45 + Math.sin(state.clock.elapsedTime * 1.4) * 0.12
+  })
   return (
     <>
-      <ambientLight intensity={0.7} />
-      <directionalLight position={[4, 5, 5]} intensity={2.2} color="#fff0dc" />
-      <pointLight position={[-4, -2, 2]} intensity={22} color="#ef7135" distance={8} />
-      <pointLight position={[3, 2, -3]} intensity={15} color="#8bc8df" distance={8} />
+      <group ref={laptop} position={[0, -0.92, 0]}>
+        <mesh position={[0, -0.18, 0]} castShadow>
+          <boxGeometry args={[2.65, 0.12, 1.72]} />
+          <meshStandardMaterial color="#a8b5b3" metalness={0.88} roughness={0.24} />
+        </mesh>
+        <mesh position={[0, 0.64, -0.66]} rotation={[-0.12, 0, 0]} castShadow>
+          <boxGeometry args={[2.62, 1.65, 0.1]} />
+          <meshStandardMaterial color="#899b9b" metalness={0.82} roughness={0.25} />
+        </mesh>
+        <mesh position={[0, 0.64, -0.601]} rotation={[-0.12, 0, 0]}>
+          <planeGeometry args={[2.42, 1.44]} />
+          <meshBasicMaterial color="#0a171b" />
+        </mesh>
+        <mesh ref={screenGlow} position={[0, 0.64, -0.59]} rotation={[-0.12, 0, 0]}>
+          <planeGeometry args={[2.35, 1.37]} />
+          <meshBasicMaterial color="#17353a" transparent opacity={0.5} />
+        </mesh>
+        {Array.from({ length: 7 }, (_, i) => (
+          <mesh key={i} position={[-0.82 + (i % 3) * 0.22, 0.93 - Math.floor(i / 3) * 0.22, -0.575]} rotation={[-0.12, 0, 0]}>
+            <boxGeometry args={[0.13, 0.025, 0.008]} />
+            <meshBasicMaterial color={i % 2 ? "#f28a45" : "#9cc9dc"} />
+          </mesh>
+        ))}
+        <mesh position={[0, -0.108, 0.15]}>
+          <boxGeometry args={[0.48, 0.012, 0.32]} />
+          <meshStandardMaterial color="#657371" metalness={0.5} roughness={0.35} />
+        </mesh>
+      </group>
+      <ProjectPortal position={[-2.15, 0.92, 0.1]} color="#f28a45" number="01" title="MUSIC" onSelect={() => onSelect(projects[0])} />
+      <ProjectPortal position={[2.05, 1.08, -0.1]} color="#9cc9dc" number="02" title="JOB TRACKER" onSelect={() => onSelect(projects[1])} />
+      <ProjectPortal position={[-2.05, -0.72, 0.35]} color="#c59be8" number="03" title="AI AGENTS" onSelect={() => onSelect(projects[2])} />
+      <ProjectPortal position={[2.1, -0.72, 0.35]} color="#a4c99b" number="04" title="KRIKBUZZ" onSelect={() => onSelect(projects[3])} />
+      <mesh position={[0, -1.38, -0.1]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[7.5, 4.5]} />
+        <meshBasicMaterial color="#f28a45" transparent opacity={0.035} />
+      </mesh>
+    </>
+  )
+}
+
+function Scene({ onSelect }: { onSelect: (project: typeof projects[number]) => void }) {
+  return (
+    <>
+      <ambientLight intensity={0.75} />
+      <directionalLight position={[4, 5, 5]} intensity={2.1} color="#fff0dc" />
+      <pointLight position={[-3, 1, 3]} intensity={18} color="#ef7135" distance={8} />
+      <pointLight position={[3, 2, -2]} intensity={16} color="#8bc8df" distance={8} />
       <Suspense fallback={null}>
         <Environment preset="city" />
-        <Sculpture />
+        <Float speed={0.8} rotationIntensity={0.04} floatIntensity={0.1}>
+          <Workstation onSelect={onSelect} />
+        </Float>
       </Suspense>
-      <Sparkles count={75} scale={7} size={1.7} speed={0.22} color="#d8c9b5" opacity={0.6} />
+      <Sparkles count={65} scale={[7, 5, 3]} size={1.4} speed={0.18} color="#d8c9b5" opacity={0.5} />
     </>
   )
 }
@@ -151,15 +198,15 @@ function App() {
           <div className="hero-socials"><a href="https://github.com/khushi-sharma-123" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a><span /> <small>IDEAS INTO INTERFACES. SYSTEMS INTO REALITY.</small></div>
         </div>
         <div className="hero-stage">
-          <div className="stage-index">FIG. 001 <span>— THE BUILDER</span></div>
+          <div className="stage-index">FIG. 001 <span>— THE WORKSPACE</span></div>
           <div className="stage-grid" />
           <div className="stage-glow" />
-          <div className="scene-frame"><Canvas camera={{ position: [0, 0, 6.8], fov: 39 }} dpr={[1, 1.7]} gl={{ antialias: true, alpha: true }}><Scene /></Canvas></div>
-          <div className="stage-caption"><span>01 / FORM STUDY</span><span>INTERACTIVE OBJECT · 3D</span></div>
+          <div className="scene-frame"><Canvas camera={{ position: [0, 0, 8.2], fov: 43 }} dpr={[1, 1.6]} gl={{ antialias: true, alpha: true }}><Scene onSelect={setSelectedProject} /></Canvas></div>
+          <div className="stage-caption"><span>01 / THE DEVELOPER DESK</span><span>SELECT A PROJECT PORTAL ↗</span></div>
           <div className="stage-coordinate">26° 54' N<br />75° 47' E</div>
           <div className="stage-side-note">DESIGNING · BUILDING · LEARNING</div>
           <div className="portrait-card"><img src="/My%20Portfolio%20Image.jpeg" alt="Portrait of Khushi Sharma" /><span>THE PERSON<br /><b>BEHIND THE BUILDS</b></span></div>
-          <div className="orbit-label">MOVE YOUR POINTER TO EXPLORE ↗</div>
+          <div className="orbit-label">CLICK A PROJECT PORTAL TO OPEN ITS CASE FILE ↗</div>
         </div>
         <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><i /><span>01 — 05</span></div>
       </section>
