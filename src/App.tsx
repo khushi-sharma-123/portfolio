@@ -56,6 +56,13 @@ function App() {
 
         <div className="hero-art" aria-label="Cosmic astronaut illustration">
           <div className="art-label label-top"><Sparkles size={14} /> EXPLORING THE DIGITAL UNIVERSE</div>
+          <div className="mission-card">
+            <span className="card-eyebrow">CURRENT MISSION <span className="live-pulse" /></span>
+            <strong>Building beyond<br />the ordinary.</strong>
+            <span className="mission-caption">FULL-STACK DEVELOPMENT · AI</span>
+          </div>
+          <div className="coordinate-mark"><span>26° 54' N</span><i /><span>75° 47' E</span></div>
+          <div className="signal-bars"><span /><span /><span /><span /><span /></div>
           <div className="planet-glow" />
           <div className="planet-ring ring-back" />
           <div className="planet">
@@ -75,6 +82,12 @@ function App() {
           <div className="float-chip chip-one"><span className="chip-dot purple" /> React.js</div>
           <div className="float-chip chip-two"><span className="chip-dot cyan" /> Node.js</div>
           <div className="float-chip chip-three"><span className="chip-dot pink" /> Curiosity.exe</div>
+          <div className="orbit-console">
+            <div className="console-head"><span>FLIGHT LOG</span><span>NO. 001</span></div>
+            <div className="console-main"><b>04</b><span>PROJECTS<br />IN THE UNIVERSE</span></div>
+            <div className="console-track"><i /></div>
+            <div className="console-foot"><span>IDEA → BUILD → LAUNCH</span><Sparkles size={13} /></div>
+          </div>
           <div className="art-label label-bottom">FIG. 01 — THE BUILDER'S ORBIT</div>
         </div>
         <a href="#about" className="scroll-cue"><span /> SCROLL TO EXPLORE</a>
