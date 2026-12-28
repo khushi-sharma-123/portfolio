@@ -35,3 +35,28 @@ main{position:relative;overflow:hidden;isolation:isolate}
 @keyframes float-mobile{0%,100%{transform:scale(.85) translate(-12px,-43px)}50%{transform:scale(.85) translate(-12px,-55px)}}
 @media(max-width:480px){.hero-art{height:390px}.planet{width:190px;height:190px}.planet-ring{width:310px;height:100px}.chip-one{left:0;top:95px}.chip-two{right:-3px;top:260px}.chip-three{left:0;bottom:65px}.label-top{right:0}.hero-actions{gap:16px;flex-wrap:wrap}.hero-role{font-size:8px;gap:7px}.hero-socials>span:last-child{font-size:7px}.content-section h2{font-size:44px}.site-footer{font-size:7px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.hero-art{isolation:isolate}
+.hero-art:before{content:"";position:absolute;width:440px;height:440px;border:1px solid #b59aff12;border-radius:50%;box-shadow:0 0 0 34px #a98cff06,0 0 0 72px #a98cff04;z-index:-1}
+.hero-art:after{content:"";position:absolute;width:510px;height:510px;border:1px dashed #a98cff18;border-radius:50%;animation:slow-spin 65s linear infinite;z-index:-1}
+@keyframes slow-spin{to{transform:rotate(360deg)}}
+.mission-card,.orbit-console{position:absolute;z-index:5;background:linear-gradient(145deg,#17172eef,#0d0e20ef);border:1px solid #a98cff45;box-shadow:0 18px 55px #0007,inset 0 1px #ffffff0c;backdrop-filter:blur(14px);border-radius:7px}
+.mission-card{top:100px;left:-8px;width:205px;padding:16px 17px;transform:rotate(-4deg)}
+.card-eyebrow,.mission-caption,.console-head,.console-foot{font:8px 'Space Grotesk';letter-spacing:1.2px;color:#9691b4;display:flex;align-items:center;justify-content:space-between}
+.live-pulse{width:6px;height:6px;border-radius:50%;background:#70e3c0;box-shadow:0 0 10px #70e3c0}
+.mission-card strong{display:block;font:600 18px/1.2 'Space Grotesk';letter-spacing:-.5px;margin:13px 0;color:#f2edff}
+.mission-caption{font-size:7px;color:#a98cff;letter-spacing:.8px}
+.coordinate-mark{position:absolute;right:-3px;top:195px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#79738f;font:8px 'Space Grotesk';letter-spacing:1px;writing-mode:vertical-rl}
+.coordinate-mark i{height:42px;width:1px;background:linear-gradient(transparent,#a98cff,transparent)}
+.signal-bars{position:absolute;left:7px;bottom:170px;display:flex;align-items:end;gap:3px;height:19px;opacity:.75}
+.signal-bars span{width:3px;background:#9c7be9;border-radius:3px;animation:signal 1.2s ease-in-out infinite alternate}
+.signal-bars span:nth-child(1){height:7px}.signal-bars span:nth-child(2){height:13px;animation-delay:.2s}.signal-bars span:nth-child(3){height:18px;animation-delay:.4s}.signal-bars span:nth-child(4){height:10px;animation-delay:.6s}.signal-bars span:nth-child(5){height:15px;animation-delay:.8s}
+@keyframes signal{to{opacity:.35;transform:scaleY(.55)}}
+.orbit-console{right:-5px;bottom:80px;width:205px;padding:14px 15px;transform:rotate(3deg)}
+.console-head{padding-bottom:10px;border-bottom:1px solid #ffffff15}.console-head span:last-child{color:#a98cff}
+.console-main{display:flex;align-items:center;gap:12px;padding:12px 0}
+.console-main b{font:600 38px 'Space Grotesk';letter-spacing:-3px;color:#c4aaff}
+.console-main span{font:8px/1.6 'Space Grotesk';letter-spacing:1px;color:#c5c0d9}
+.console-track{height:2px;background:#ffffff18}.console-track i{display:block;width:72%;height:100%;background:linear-gradient(90deg,#7c5bd4,#72d9e8);box-shadow:0 0 8px #9e7cfb}
+.console-foot{padding-top:10px;font-size:7px}.console-foot svg{color:#a98cff}
+@media(max-width:800px){.mission-card{left:0;top:75px}.orbit-console{right:0;bottom:55px}.coordinate-mark{right:0}.signal-bars{left:5px;bottom:135px}}
+@media(max-width:480px){.hero-art:before{width:300px;height:300px}.hero-art:after{width:350px;height:350px}.mission-card{top:48px;left:-5px;transform:scale(.86) rotate(-4deg);transform-origin:top left}.orbit-console{right:-8px;bottom:42px;transform:scale(.85) rotate(3deg);transform-origin:bottom right}.coordinate-mark{display:none}.signal-bars{bottom:110px}}
