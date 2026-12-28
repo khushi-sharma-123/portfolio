@@ -1,6 +1,6 @@
-import { Suspense, useMemo, useRef, useState } from 'react'
+import { Suspense, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Float, Environment, MeshTransmissionMaterial, Sparkles } from '@react-three/drei'
+import { Float, Environment, Sparkles } from '@react-three/drei'
 import type { Group, Mesh } from 'three'
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Menu, X, Download, ExternalLink } from 'lucide-react'
 
