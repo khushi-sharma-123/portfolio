@@ -158,7 +158,7 @@ function App() {
           <div className="stage-caption"><span>01 / FORM STUDY</span><span>INTERACTIVE OBJECT · 3D</span></div>
           <div className="stage-coordinate">26° 54' N<br />75° 47' E</div>
           <div className="stage-side-note">DESIGNING · BUILDING · LEARNING</div>
-          <div className="portrait-card"><img src="/khushi-portrait.jpg" alt="Portrait of Khushi Sharma" /><span>THE PERSON<br /><b>BEHIND THE BUILDS</b></span></div>
+          <div className="portrait-card"><img src="/khushi-portrait.png" alt="Portrait of Khushi Sharma" /><span>THE PERSON<br /><b>BEHIND THE BUILDS</b></span></div>
           <div className="orbit-label">MOVE YOUR POINTER TO EXPLORE ↗</div>
         </div>
         <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><i /><span>01 — 05</span></div>
