@@ -209,7 +209,7 @@ function App() {
           <div className="stage-caption"><span>01 / THE DEVELOPER DESK</span><span>SELECT A PROJECT PORTAL ↗</span></div>
           <div className="stage-coordinate">26° 54' N<br />75° 47' E</div>
           <div className="stage-side-note">DESIGNING · BUILDING · LEARNING</div>
-          <div className="portrait-card"><img src="/My%20Portfolio%20Image.jpeg" alt="Portrait of Khushi Sharma" /><span>THE PERSON<br /><b>BEHIND THE BUILDS</b></span></div>
+          <div className="portrait-card"><img src="/khushi-portrait.webp" alt="Portrait of Khushi Sharma" /><span>THE PERSON<br /><b>BEHIND THE BUILDS</b></span></div>
           <div className="orbit-label">CLICK A PROJECT PORTAL TO OPEN ITS CASE FILE ↗</div>
         </div>
         <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><i /><span>01 — 05</span></div>
