@@ -179,7 +179,7 @@ function App() {
   return (
     <main className="buildverse">
       <header className="site-header">
-        <a className="brand brand-name-only" href="#home" aria-label="Khushi Sharma home"><span className="brand-name">KHUSHI SHARMA</span></a>
+        <a className="brand" href="#home" aria-label="Khushi Sharma home"><span className="brand-mark">K<span>.</span></span><span className="brand-name">KHUSHI SHARMA <i> / PORTFOLIO</i></span></a>
         <nav className={menuOpen ? 'nav-links nav-open' : 'nav-links'} aria-label="Main navigation">
           {[['About','about'],['Skills','skills'],['Projects','projects'],['Journey','journey']].map(([label,id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
           <a className="nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>LET'S CONNECT <ArrowUpRight size={14} /></a>
