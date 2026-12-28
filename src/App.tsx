@@ -1,8 +1,8 @@
 import { Suspense, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Environment, Sparkles, Html } from '@react-three/drei'
-import type { Group, Mesh } from 'three'
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Menu, X, Download, ExternalLink } from 'lucide-react'
+import type { Group, Mesh, MeshBasicMaterial } from 'three'
+import { ArrowDown, ArrowUpRight, Github, Menu, X, ExternalLink } from 'lucide-react'
 
 const projects = [
   {
@@ -48,7 +48,7 @@ const projects = [
     category: 'REAL-TIME APPLICATION',
     status: 'Under development',
     summary: 'A cricket match experience built around live scoring and real-time updates.',
-    details: 'A real-time cricket application using a TypeScript and Fastify backend, PostgreSQL, Redis, JWT and WebSockets. The live broadcast scoring flow currently has a known limitation: it works only while the admin is logged in, so that flow still needs to be fixed and verified.',
+    details: 'A real-time cricket application using a TypeScript and Fastify backend, PostgreSQL, Redis, JWT and WebSockets. Live scoring is still being improved.',
     features: ['Real-time match updates using WebSockets', 'Backend built with Fastify and TypeScript', 'PostgreSQL data storage and Redis support', 'Admin-managed scoring workflow'],
     stack: ['TypeScript', 'Fastify', 'PostgreSQL', 'Redis', 'JWT', 'WebSockets'],
     visual: 'score'
@@ -107,7 +107,7 @@ function Workstation({ onSelect }: { onSelect: (project: typeof projects[number]
       laptop.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.25) * 0.08 + state.pointer.x * 0.06
       laptop.current.rotation.x = -0.06 + state.pointer.y * 0.035
     }
-    if (screenGlow.current) screenGlow.current.material.opacity = 0.45 + Math.sin(state.clock.elapsedTime * 1.4) * 0.12
+    if (screenGlow.current) (screenGlow.current.material as MeshBasicMaterial).opacity = 0.45 + Math.sin(state.clock.elapsedTime * 1.4) * 0.12
   })
   return (
     <>
@@ -199,7 +199,7 @@ function App() {
           <div className="hero-role">FULL-STACK DEVELOPER <i>✳</i> CREATIVE BUILDER</div>
           <p className="hero-description">I turn ideas into useful digital experiences — from thoughtful interfaces to the systems working behind them. Explore the things I'm learning, designing and building.</p>
           <div className="hero-actions"><a className="primary-button" href="#projects">ENTER THE PROJECT GALLERY <ArrowUpRight size={16} /></a><a className="text-button" href="#about">MEET THE BUILDER <ArrowDown size={15} /></a></div>
-          <div className="hero-socials"><a href="https://github.com/khushi-sharma-123" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a><span /> <small>IDEAS INTO INTERFACES. SYSTEMS INTO REALITY.</small></div>
+          <div className="hero-socials"><a href="https://github.com/khushi-sharma-123" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a><span /> <small>IDEAS INTO INTERFACES. SYSTEMS INTO REALITY.</small></div>
         </div>
         <div className="hero-stage">
           <div className="stage-index">FIG. 001 <span>— THE WORKSPACE</span></div>
@@ -249,10 +249,10 @@ function App() {
         <h2>Have an idea?<br /><em>Let's make it real.</em></h2>
         <p>I'm interested in opportunities to learn, collaborate and build thoughtful products with people who care about the details.</p>
         <a className="primary-button" href="mailto:khushisharna.1705@gmail.com">START A CONVERSATION <ArrowUpRight size={16} /></a>
-        <div className="contact-links"><a href="mailto:khushisharna.1705@gmail.com">EMAIL <ExternalLink size={13} /></a><a href="https://github.com/khushi-sharma-123" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={13} /></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN <ExternalLink size={13} /></a></div>
+        <div className="contact-links"><a href="mailto:khushisharna.1705@gmail.com">EMAIL <ExternalLink size={13} /></a><a href="https://github.com/khushi-sharma-123" target="_blank" rel="noreferrer">GITHUB <ExternalLink size={13} /></a></div>
       </section>
 
-      {selectedProject && <div className="project-overlay" role="presentation" onClick={() => setSelectedProject(null)}><section className="project-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" onClick={event => event.stopPropagation()}><button className="detail-close" onClick={() => setSelectedProject(null)} aria-label="Close project details"><X /></button><div className="detail-topline">{selectedProject.number} / PROJECT CASE FILE <span>{selectedProject.status.toUpperCase()}</span></div><ProjectArtwork type={selectedProject.visual} /><p className="detail-category">{selectedProject.category}</p><h2 id="detail-title">{selectedProject.title}</h2><p className="detail-summary">{selectedProject.summary}</p><h3>THE BUILD</h3><p className="detail-body">{selectedProject.details}</p><h3>FEATURES & CONTRIBUTIONS</h3><ul>{selectedProject.features.map(feature => <li key={feature}>{feature}</li>)}</ul><h3>TECHNOLOGY STACK</h3><div className="detail-stack">{selectedProject.stack.map(item => <span key={item}>{item}</span>)}</div><div className="detail-links">{selectedProject.repositoryUrl ? <a href={selectedProject.repositoryUrl} target="_blank" rel="noreferrer">VIEW GITHUB REPOSITORY <ExternalLink size={14} /></a> : <span>GITHUB REPOSITORY NOT PUBLISHED YET</span>}<span className="detail-demo-note">LIVE DEMO LINK CAN BE ADDED LATER</span></div></section></div>}
+      {selectedProject && <div className="project-overlay" role="presentation" onClick={() => setSelectedProject(null)}><section className="project-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" onClick={event => event.stopPropagation()}><button className="detail-close" onClick={() => setSelectedProject(null)} aria-label="Close project details"><X /></button><div className="detail-topline">{selectedProject.number} / PROJECT CASE FILE <span>{selectedProject.status.toUpperCase()}</span></div><ProjectArtwork type={selectedProject.visual} /><p className="detail-category">{selectedProject.category}</p><h2 id="detail-title">{selectedProject.title}</h2><p className="detail-summary">{selectedProject.summary}</p><h3>THE BUILD</h3><p className="detail-body">{selectedProject.details}</p><h3>FEATURES & CONTRIBUTIONS</h3><ul>{selectedProject.features.map(feature => <li key={feature}>{feature}</li>)}</ul><h3>TECHNOLOGY STACK</h3><div className="detail-stack">{selectedProject.stack.map(item => <span key={item}>{item}</span>)}</div><div className="detail-links">{selectedProject.repositoryUrl ? <a href={selectedProject.repositoryUrl} target="_blank" rel="noreferrer">VIEW GITHUB REPOSITORY <ExternalLink size={14} /></a> : <span>GITHUB REPOSITORY NOT PUBLISHED YET</span>}</div></section></div>}
 
       <footer className="site-footer"><span>© 2026 KHUSHI SHARMA</span><span>DESIGNED AS A WORK IN PROGRESS <i>✳</i></span><a href="#home">BACK TO TOP ↑</a></footer>
     </main>
