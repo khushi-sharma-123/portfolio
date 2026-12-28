@@ -3,8 +3,52 @@ import { ArrowDown, ArrowUpRight, Github, Linkedin, Menu, X, Sparkles } from 'lu
 
 const navigation = ['About', 'Skills', 'Projects', 'Experience', 'Contact']
 
+const projects = [
+  {
+    number: '01',
+    title: 'Music Streaming Platform',
+    category: 'FULL-STACK APPLICATION',
+    status: 'Completed',
+    summary: 'A full-stack music streaming experience with authentication, role-based access, media uploads and playback.',
+    details: 'Built a responsive React interface backed by Node.js, Express and MongoDB. The platform supports authenticated users, role-based access control, album creation, song uploads and playback. ImageKit is used for cloud media storage, and REST APIs were tested with Postman.',
+    features: ['JWT authentication and role-based access control', 'Album creation and song upload workflows', 'Song playback and cloud media storage with ImageKit', 'REST API integration and responsive UI'],
+    stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'ImageKit']
+  },
+  {
+    number: '02',
+    title: 'Job Track Management System',
+    category: 'INTERNSHIP PROJECT',
+    status: 'Built during internship',
+    summary: 'A full-stack application to organize and track job applications in one place.',
+    details: 'Developed during the Full Stack Developer internship at Helpful Insight. The system is designed to help users keep track of company names, roles, application sources and application statuses.',
+    features: ['Track company and job role details', 'Record where an application was found', 'Organize applications by their current status', 'Frontend and backend development'],
+    stack: ['Full-stack development', 'React.js', 'Node.js', 'Database']
+  },
+  {
+    number: '03',
+    title: 'AI Agent Deployment Hub',
+    category: 'AI / DEVELOPER TOOLING',
+    status: 'In progress',
+    summary: 'A guided deployment experience intended to make deploying AI agents more approachable for beginners.',
+    details: 'An ongoing project focused on guiding beginners through AI agent deployment and helping them troubleshoot deployment errors. The workflow and implementation are still being developed.',
+    features: ['Guided AI agent deployment workflow', 'Beginner-friendly deployment guidance', 'Troubleshooting support for deployment errors'],
+    stack: ['AI Agents', 'LLM APIs', 'Developer Tooling', 'Deployment']
+  },
+  {
+    number: '04',
+    title: 'Krikbuzz Live',
+    category: 'REAL-TIME WEB APPLICATION',
+    status: 'Under development',
+    summary: 'A cricket match experience built around live scoring and real-time updates.',
+    details: 'A real-time cricket application using a TypeScript and Fastify backend, PostgreSQL, Redis, JWT and WebSockets. The live broadcast scoring flow currently has a known limitation: it works only while the admin is logged in, so that flow still needs to be fixed and verified.',
+    features: ['Real-time match updates using WebSockets', 'Backend built with Fastify and TypeScript', 'PostgreSQL data storage and Redis support', 'Admin-managed scoring workflow'],
+    stack: ['TypeScript', 'Fastify', 'PostgreSQL', 'Redis', 'JWT', 'WebSockets']
+  }
+]
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [selectedProject, setSelectedProject] = useState<typeof projects[number] | null>(null)
 
   return (
     <main>
@@ -54,7 +98,7 @@ function App() {
           </div>
         </div>
 
-        <div className="hero-art" aria-label="Cosmic astronaut illustration">
+        <div className="hero-art" aria-label="Khushi Sharma portrait in a cosmic setting">\n          <img className="hero-portrait" src="/khushi-portrait.jpg" alt="Khushi Sharma, full-stack developer" />
           <div className="art-label label-top"><Sparkles size={14} /> EXPLORING THE DIGITAL UNIVERSE</div>
           <div className="mission-card">
             <span className="card-eyebrow">CURRENT MISSION <span className="live-pulse" /></span>
@@ -135,6 +179,23 @@ function App() {
         <p className="section-lead">I'm open to connecting with teams, builders, and people who are creating something meaningful.</p>
         <a className="primary-button" href="mailto:khushisharna.1705@gmail.com">Say hello <ArrowUpRight size={17} /></a>
       </section>
+      {selectedProject && (
+        <div className="project-modal-backdrop" role="presentation" onClick={() => setSelectedProject(null)}>
+          <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" onClick={(event) => event.stopPropagation()}>
+            <button className="modal-close" onClick={() => setSelectedProject(null)} aria-label="Close project details"><X size={20} /></button>
+            <p className="section-overline">{selectedProject.number} / {selectedProject.category}</p>
+            <div className="modal-title-row"><h2 id="project-modal-title">{selectedProject.title}</h2><span className="modal-status">{selectedProject.status}</span></div>
+            <p className="modal-summary">{selectedProject.summary}</p>
+            <h3>Overview</h3>
+            <p className="modal-body">{selectedProject.details}</p>
+            <h3>Key features</h3>
+            <ul className="modal-features">{selectedProject.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+            <h3>Technology</h3>
+            <div className="modal-stack">{selectedProject.stack.map((item) => <span className="skill-pill" key={item}>{item}</span>)}</div>
+            <div className="modal-link-note">Live demo and source-code links will be added here once the project URLs are ready.</div>
+          </section>
+        </div>
+      )}
       <footer className="site-footer section-shell"><span>© 2026 KHUSHI SHARMA</span><span>MADE WITH CURIOSITY <i>✳</i></span><a href="#home">BACK TO TOP ↑</a></footer>
     </main>
   )
